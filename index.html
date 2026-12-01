@@ -161,12 +161,135 @@
       .mobile-dropdown-button[aria-expanded="true"] i {
         transform: rotate(180deg);
       }
+
+      /* Homepage Image Slider */
+      .home-slider {
+        position: relative;
+        width: 100%;
+        height: calc(100vh - 80px);
+        margin-top: 80px;
+        overflow: hidden;
+        background: #334155;
+      }
+
+      .home-slide {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 1;
+        transform: translateX(100%);
+        transition: transform 0.8s ease-in-out;
+        pointer-events: none;
+      }
+
+      .home-slide.active {
+        transform: translateX(0);
+        pointer-events: auto;
+      }
+
+      .home-slide.previous {
+        transform: translateX(-100%);
+      }
+
+      .home-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .home-slide-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(15, 23, 42, 0.85) 0%,
+          rgba(51, 65, 85, 0.65) 50%,
+          rgba(15, 23, 42, 0.25) 100%
+        );
+        display: flex;
+        align-items: center;
+      }
+
+      .home-slide-content {
+        width: 100%;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 40px 24px;
+        position: relative;
+        z-index: 2;
+        margin-left: 40px;
+      }
+
+      .home-slide-content h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 4.5vw, 3.8rem);
+        font-weight: 700;
+        color: white;
+        line-height: 1.2;
+        max-width: 750px;
+        margin-bottom: 28px;
+      }
+
+      .home-slide-content p {
+        color: #e2e8f0;
+        font-size: 18px;
+        max-width: 650px;
+        line-height: 1.7;
+        margin-bottom: 30px;
+      }
+
+      .home-slide-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #334155;
+        color: white;
+        padding: 14px 30px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: 2px solid #00a6f4;
+      }
+
+      .home-slide-btn:hover {
+        background: #00a6f4;
+        color: #334155;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 166, 244, 0.25);
+      }
+
+      /* Mobile Responsive */
+      @media (max-width: 640px) {
+        .home-slider {
+          height: 430px;
+        }
+
+        .home-slide-content {
+          padding: 30px 22px;
+        }
+
+        .home-slide-content h2 {
+          font-size: 2.1rem;
+        }
+
+        .home-slide-content p {
+          font-size: 15px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .home-slide {
+          transition: none;
+        }
+      }
     </style>
   </head>
   <body class="bg-slate-50 text-slate-900">
     <!-- Navigation -->
     <nav
-      class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-200"
+      class="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-200"
     >
       <!-- Desktop Navbar -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -411,6 +534,88 @@
         </a>
       </div>
     </nav>
+
+    <!-- Homepage Image Slider -->
+    <section class="home-slider" id="homeSlider">
+      <!-- Slide 1 -->
+      <div class="home-slide active">
+        <img
+          src="/images/slider-img1.jpg"
+          alt="Professional audit and assurance services"
+          fetchpriority="high"
+        />
+
+        <div class="home-slide-overlay">
+          <div class="home-slide-content">
+            <h2>Talk to Us About Your Accounting and Tax Requirements</h2>
+
+            <p>
+              Get expert accounting and tax support tailored to your business,
+              with practical advice to help you stay compliant and make informed
+              decisions.
+            </p>
+
+            <a href="contact.html" class="home-slide-btn">
+              Contact Us
+              <i class="fa-solid fa-arrow-right ml-2" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="home-slide">
+        <img
+          src="/images/slider-img2.jpg"
+          alt="CA ANZ qualified audit professionals"
+          loading="lazy"
+        />
+
+        <div class="home-slide-overlay">
+          <div class="home-slide-content">
+            <h2>Chartered Accountants here to Help</h2>
+
+            <p>
+              Work with qualified Chartered Accountants who provide professional
+              guidance, reliable support and solutions to help your business
+              succeed.
+            </p>
+
+            <a href="#why-us" class="home-slide-btn">
+              Find Out More
+              <i class="fa-solid fa-arrow-right ml-2" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="home-slide">
+        <img
+          src="/images/slider-img3.jpg"
+          alt="Trusted audit and assurance solutions"
+          loading="lazy"
+        />
+
+        <div class="home-slide-overlay">
+          <div class="home-slide-content">
+            <h2>We tell you the story Behind Your Numbers</h2>
+
+            <p>
+              Understand what your numbers mean with clear financial insights
+              and practical advice that help you make confident business
+              decisions.
+            </p>
+
+            <a href="contact.html" class="home-slide-btn">
+              Contact Us
+              <i class="fa-solid fa-arrow-right ml-2" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End Homepage Image Slider -->
 
     <!-- Hero Section -->
     <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
@@ -1863,6 +2068,27 @@
           button.setAttribute("aria-expanded", String(!isExpanded));
         });
       });
+
+      // Home page slider
+      const slider = document.getElementById("homeSlider");
+      const slides = slider.querySelectorAll(".home-slide");
+
+      let currentSlide = 0;
+
+      function showNextSlide() {
+        const previousSlide = currentSlide;
+
+        currentSlide = (currentSlide + 1) % slides.length;
+
+        slides[previousSlide].classList.remove("active");
+        slides[previousSlide].classList.add("previous");
+
+        slides[currentSlide].classList.remove("previous");
+        slides[currentSlide].classList.add("active");
+      }
+
+      // Automatically change slides every 3 seconds
+      setInterval(showNextSlide, 3000);
     </script>
   </body>
 </html>
